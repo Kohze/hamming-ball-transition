@@ -1,0 +1,935 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=25mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath,microtype,booktabs,xcolor,fancyhdr}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ochre}{HTML}{B56325}
+\definecolor{ink}{HTML}{12344D}
+\definecolor{sea}{HTML}{076660}
+\usepackage[colorlinks=true,urlcolor=sea,citecolor=ink,linkcolor=ink,pdfencoding=auto,bookmarksopen=false]{hyperref}
+\hypersetup{
+  pdftitle={The Hamming ball transition for products of symmetric sets},
+  pdfauthor={Robin Gounder and Samuel Schmidt},
+  pdfsubject={Research preprint v1.0.0, 30 December 2026},
+  pdfkeywords={Spectral radius, Hamming cube, Krawtchouk matrix, symmetric sets, exact extremizers}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}The Hamming ball transition}
+\fancyhead[R]{\small\color{sea}R. Gounder and S. Schmidt}
+\fancyfoot[R]{\textcolor{ink}{\thepage}}
+\fancyfoot[L]{\footnotesize\color{ink}30 December 2026}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\asym}{\asymp}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1}\quad}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{3pt plus 1pt minus 1pt}
+\setlength{\parindent}{1.2em}
+\widowpenalty=10000 \clubpenalty=10000 \raggedbottom
+\allowdisplaybreaks[2]
+\title{\vspace{-32pt}\bfseries\color{ink}The Hamming ball transition\\[3pt] for products of symmetric sets}
+\author{Robin Gounder\textsuperscript{1} and Samuel Schmidt\textsuperscript{1,2}\\[4pt]
+{\small\textsuperscript{1}Vaionex Corporation}\\[2pt]
+{\small\textsuperscript{2}Cornell University}\\[2pt]
+{\small\textit{Correspondence}\quad\href{mailto:robin@vaionex.com}{robin@vaionex.com}}}
+\date{\small Research preprint v1.0.0\quad 30 December 2026\vspace{-5pt}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Av}{\mathcal A}
+\newcommand{\lii}{\operatorname{li}_2}
+\newcommand{\half}{\tfrac12}
+\newcommand{\err}{\mathcal E}
+\newcommand{\zz}{\frac{\zeta'}{\zeta}}
+\DeclareMathOperator{\Ai}{Ai}
+\DeclareMathOperator{\Ent}{Ent}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\gap}{\mathcal D}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\HHH}{\mathsf H}
+\newcommand{\Pa}{\mathcal P}
+\newcommand{\Sa}{\mathcal S}
+\newcommand{\ca}{\mathcal A}
+\newcommand{\da}{\mathcal E}
+\newcommand{\La}{\Lambda}
+\newcommand{\bm}{\mathbf m}
+\newcommand{\simplex}{\mathcal U}
+\newcommand{\ha}{h_*}
+\newcommand{\Nn}{\mathcal N}
+\newcommand{\Dg}{D}
+\newcommand{\loss}{\mathcal E}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\cost}{\mathcal K}
+\newcommand{\Ball}{\mathcal B}
+\newcommand{\Opt}{\Lambda_{\times}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\alp}{\alpha_1}
+\newcommand{\skewq}{\mathcal D}
+\newcommand{\natz}{\mathbb N_0}
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+For which radii does a Hamming ball maximize the top adjacency eigenvalue among subsets of the binary cube of the same size? We determine the asymptotic dividing constant for competitors that are Cartesian products of symmetric sets, allowing arbitrary unions of layers in each block. At distance $c n^{2/3}$ below the middle layer the constant is $(3/2)^{1/3}$. On the central side we give a strict improvement, hence disprove optimality even in the unrestricted problem. In the transition regime one ball on fewer coordinates with the remaining bits free suffices. On the other side no such product improves the full-dimensional ball for all sufficiently large dimensions at a fixed separation from the transition. We find an Airy correction of order $n^{4/9}$ to the dividing radius, the leading gain in eigenvalue and the dimension of the active block. The proof differentiates a continuous interpolation of the tridiagonal matrix and uses a discrete virial identity to cancel its leading derivative. For arbitrary subsets matching the ball we obtain a lower bound on the product of their coordinate projection sizes.
+\par\medskip\noindent\textit{Keywords.} Hamming ball, largest eigenvalue, Cartesian product, fractional edge boundary, Krawtchouk matrix.
+\end{abstract}
+
+\section{The transition}
+
+Write $Q_n=\{0,1\}^n$ with edges between words differing in one bit. For nonempty $S\subset Q_n$ let $\lambda(S)$ be the largest adjacency eigenvalue of the induced subgraph. Put
+\[
+ E(S)=n-\lambda(S),\qquad K(S)=\log(2^n/|S|),\qquad L(S)=\log |S|.
+\]
+These quantities are additive under Cartesian products. All logarithms are natural. Denote by $B(n,j)$ the ball of radius $j$ about zero, allowing the full cube and singletons. A symmetric set in a block is a union of any collection of Hamming layers about a common center. Write $\mathcal P_n$ for products of such sets over arbitrary partitions of the coordinates, including a single block. Centers and coordinate permutations are immaterial. Define
+\[
+ \Opt(n,j)=\max\{\lambda(S):\, S\in\mathcal P_n,\ |S|\le |B(n,j)|\}.
+\]
+A smaller competitor which wins can be enlarged to the exact size without decreasing its eigenvalue. The enlargement need not itself be a product.
+
+\begin{theorem}[Transition for products]\label{main}
+Put $c_*=(3/2)^{1/3}$. For any fixed $0<\varepsilon<c_*$ the following statements hold for all sufficiently large $n$ and integers $0\le j\le n/2$.
+\begin{enumerate}
+\item If $n/2-j\le(c_*-\varepsilon)n^{2/3}$, then $\Opt(n,j)>\lambda(B(n,j))$ by a product of balls. When the ball fraction tends to zero, one smaller ball times a full cube suffices.
+\item If $n/2-j\ge(c_*+\varepsilon)n^{2/3}$, then $\Opt(n,j)=\lambda(B(n,j))$.
+\end{enumerate}
+\end{theorem}
+
+The same results hold if we restrict to products of balls. On the outer side with $j\to\infty$ the only maximizers in $\mathcal P_n$ are balls up to symmetry. Exact maximization over all subsets remains open here on that side. We next quantify the gain and the displacement of the dividing radius.
+
+\begin{theorem}[Gain and dimension]\label{gain}
+Write $K=K(B(n,j))$, $z=\sqrt{2K}$ and $\gamma_n=z^3/\sqrt n$. Suppose $K\to\infty$ and $\gamma_n\to\gamma\in[0,\infty)$. Then
+\begin{equation}\label{gaineq}
+ \boxed{\displaystyle
+ z^2\big(\Opt(n,j)-\lambda(B(n,j))\big)\longrightarrow
+       \frac{(12-\gamma)_+^2}{24}.}
+\end{equation}
+For $0\le\gamma<12$ every maximizing product has a symmetric factor of dimension $m$ with
+\[
+ m\sim K^3/18,\qquad K(\text{factor})=K+o(1/K).
+\]
+The remaining factors together have log inverse fraction $o(1/K)$. The limiting gain is achieved to $o(1/K)$ by just one active ball times unrestricted coordinates.
+\end{theorem}
+
+For example, if $n/2-j\sim c n^{2/3}$ with $0<c<c_*$ then $\gamma=8c^3$ and $m/n\to(c/c_*)^6$. The gain in eigenvalue is of order $n^{-1/3}$. Strict improvement at this precision is compatible with agreement of much larger asymptotic terms.
+
+\begin{theorem}[Finer transition]\label{fineintro}
+Let $\alp=2.3381\ldots$ denote the absolute value of the first negative Airy zero and put
+\[
+ C=2^{1/3}\alp,\qquad b_*=\frac{C}{c_*^2(2c_*)^{4/3}},\qquad
+ j_*(n)=n/2-c_* n^{2/3}+b_* n^{4/9}.
+\]
+For every fixed $\varepsilon>0$ and all sufficiently large $n$, there is strict improvement by a product of balls for $j_*(n)+\varepsilon n^{4/9}\le j\le n/2$. No member of $\mathcal P_n$ gives a strict improvement for $0\le j\le j_*(n)-\varepsilon n^{4/9}$.
+
+More precisely, if $\tau_n=z^{4/3}(12-\gamma_n)\to\tau\in\R$ and $z\to\infty$, then
+\begin{equation}\label{finegain}
+ z^{14/3}(\Opt(n,j)-\lambda(B(n,j)))\longrightarrow
+             \frac{(\tau-24C)_+^2}{24}.
+\end{equation}
+For $\tau>24C$ a maximizing product has an active factor with
+$1-m/n\sim(\tau-24C)z^{-4/3}/6$.
+\end{theorem}
+
+Numerically $c_*=1.144714\ldots$ and $b_*=0.745036\ldots$. We make no claim of a unique integer switch point inside the unresolved window. The constant $C$ enters because the mean location of the radial eigenvector relative to the missing layer changes the derivative of the extremal eigenvalue.
+
+\heading{Products with a general factor.}
+When $K\to\infty$ and $K=o(n)$ both gain formulas also hold if the competition is enlarged to include $S\times A$ with $S$ symmetric on $m$ bits, $A$ arbitrary and $K(S)\ge\eta K$, for any fixed $0<\eta<1$. The exact exclusion on the outer side in both transition theorems persists under this enlargement in the same regime. When $j/n$ stays in a compact subinterval of $(0,1/2)$ the outer exclusion holds with $m\ge\eta n$. For $j\to\infty$, $j=o(n)$, it holds with $m\ge\eta n$ as well. In these assertions about an individual product the size constraint is always retained.
+
+\heading{A consequence without any product assumption.}
+At distance $c n^{2/3}$ below the middle, $c>0$, any set matching the ball's eigenvalue at its size must exhibit a large projection product. In every ordering of the bits there is a cut such that the two projections have product of sizes at least $|S|\exp((\alp(2^{2/3}-1)-o(1))(4K)^{1/3})$. Theorem~\ref{projectionthm} gives the result for a growing number of blocks and covers sparse radii too.
+
+\heading{Earlier work.}
+Bollob\'as, Lee and Letzter~\cite{BLL} ask for the radii of exact ball optimality, prove eventual optimality for every fixed radius, and give an obstruction near half the cube. Samorodnitsky~\cite{Sam} and Polyanskiy and Samorodnitsky~\cite{PS} give entropy and hypercontractive estimates. Avni and Samorodnitsky~\cite{AS} describe ball spectra and give asymptotic comparisons, including at vanishing fractions. Airy asymptotics of extreme Krawtchouk zeros are classical~\cite{ZL}. A companion manuscript~\cite{comp} gives the sharp second term for arbitrary supports and a strict improvement within a window of width at least a constant times $n^{2/3}$. We include the specific entropy and radial arguments needed here. Our additional problem is to compare nearby block dimensions at the precision necessary for an exact ordering. We use the fixed-radius theorem of~\cite{BLL} only to cover bounded $j$.
+
+\heading{Where the constant comes from.}
+In the transition regime let $F(N,K)$ be the interpolated loss of a ball of log inverse fraction $K$ on $N$ coordinates. For $N$ comparable to $K^3$ we find
+\[
+ \partial_{\log N}F(N,K)=\frac{z}{2\sqrt N}-\frac{z^4}{24N}+o(z^{-2}).
+\]
+The first term comes from the separation of the volume and energy cutoffs by half a layer. The second is the difference of two fourth-order terms. Integration gives, up to a constant independent of $N$, the quadratic
+\[
+ z^{-2}Q(u),\qquad u=z^3/\sqrt N,\qquad
+ Q(u)=-u+u^2/24 .
+\]
+Its minimum is at $12$. A derivative estimate, as opposed to a bound on the values alone, is needed to rule out even the loss of a single coordinate on the outer side.
+
+
+\section{Entropy costs of splitting the coordinates}\label{entropy}
+
+For $0<p<1/2$ write
+\[
+ t(p)=\sqrt{p(1-p)},\quad d=1-2p,\quad
+ H(p)=-p\log p-(1-p)\log(1-p),\quad \ell(p)=\log((1-p)/p).
+\]
+With $p=(1-d)/2$ define $I(d)=\log2-H(p)$ and $J(d)=1-2t(p)$. Use continuous values at the endpoints. For $K=NI(d)$ put
+\[
+ U(N,K)=NJ(d),\qquad T(N,L)=N-U(N,N\log2-L).
+\]
+These functions are homogeneous of degree one. The derivatives $I'=\operatorname{arctanh}d$, $J'=d/\sqrt{1-d^2}$ give
+\[
+ U_K=1/v,\qquad v=\frac{t(p)\ell(p)}{d}=\frac{x}{\sinh x},
+ \qquad x=\ell(p)/2 .
+\]
+Thus $J\circ I^{-1}$ is strictly convex, with derivative one at zero. In particular $U\ge K$, $U$ is convex, and the sum of the $U$ costs of disjoint factors is at least the combined cost. The dual profile $T$ is concave. Define
+\[
+ W(N,p)=\left(\frac{N(1-2p)^2}{t(p)}\right)^{1/3}.
+\]
+Write $\alp=2.3381\ldots$ for the absolute value of the first negative Airy zero.
+
+\begin{lemma}\label{universal}
+For every nonempty $S\subset Q_N$, $E(S)\ge U(N,K(S))$. Set $NH(p)=L(S)$.
+\begin{enumerate}
+\item If $Np\to\infty$ and $K(S)\to\infty$, then
+\begin{equation}\label{second}
+ E(S)\ge U(N,K(S))+(\alp-o(1))W(N,p).
+\end{equation}
+Equality to $o(W)$ holds for balls of radius below $N/2$ in this regime.
+\item If $p\to0$ and $Np$ stays in a compact subinterval of $(0,\infty)$, then $\lambda(S)\le(1-c)T(N,L(S))$ for some $c>0$ depending on that subinterval.
+\item For $0<K(S)\le C$ there is $c_C>0$ such that $E(S)\ge (1+c_C)K(S)$.
+\end{enumerate}
+\end{lemma}
+
+We give details, since the comparison of small factors needs uniformity at both ends of the entropy range.
+
+\subsection{The chain rule}
+
+Take a nonnegative Euclidean unit Perron vector $f$ for $S$, extended by zero, and $X\sim\mu=f^2$. Let $q_i$ be the conditional probability of a one at bit $i$ given the preceding bits, and $p_i$ that probability given all the other bits. Write $a(u)=2t(u)$ and
+\[
+ P(v)=\max_u\{va(u)-H(u)\},\qquad g_v(u)=P(v)+H(u)-va(u).
+\]
+The maximizers are $p,1-p$, as follows by substituting $u=(1+\ee^{2x})^{-1}$ on the smaller half. The derivative in $x$ is $(x-v\sinh x)/\cosh^2 x$. With
+\[
+ B(s,q)=\frac{v}{t(q)}
+   (\sqrt{s(1-q)}-\sqrt{q(1-s)})^2
+\]
+and value zero for deterministic $q=s$, the entropy chain rule gives
+\begin{equation}\label{chain}
+ \Delta=v(T(N,L)-\lambda(S))=L-H(\mu)+\sum_i\ex\big[g_v(q_i)+B(p_i,q_i)\big].
+\end{equation}
+Here $L=L(S)$ and $H(\mu)$ denotes the entropy of the full law. Indeed the conditional mean of $p_i$ given the past is $q_i$. Expanding the square therefore gives $\ex B=v\ex(a(q_i)-a(p_i))$, and the energy contribution of bit $i$ is $\ex a(p_i)$. This proves the entropy bound, including by continuity or direct evaluation at the endpoints.
+
+Put $w=vW$, so $w^3=Nv t(p)\ell(p)^2$. In part 1, $w\to\infty$. We may assume $\Delta=O(w)$. The law of
+\[
+ R=(L+\log\mu(X))/w
+\]
+is tight, since $\PP(R<-s)\le\ee^{-ws}$ for $s>0$ by counting atoms and $\ex R=(L-H(\mu))/w=O(1)$. Its negative first moment tends to zero.
+
+\subsection{The one-dimensional derivative bound}
+
+For fixed smooth compactly supported $F$ on the real line we claim
+\begin{equation}\label{proj}
+ \Delta/w\ge \ex R+\tfrac14\ex[2F'(R)-F(R)^2]+o(1).
+\end{equation}
+For $0<q<1$, put $b(q)=t(q)^2\ell(q)$, extended by zero at the ends. For any real $z$,
+\[
+ B(s,q)\ge 2z(s-q)-z^2\{4t(q)^3+2t(q)|s-q|\}/v.
+\]
+To see this multiply the difference of the two square roots by their sum and complete a square. The squared sum is at most $4t(q)^2+2|s-q|$. Also $B(s,q)\ge 2v(s-q)^2$ since the sum is at most one.
+
+On selected coordinates let $k_i=v\ell(q_i)/(4t(q_i))$ and set $k_i=0$ elsewhere. Selections below depend only on the past. Use $z=k_i F(R)/w$. The sum of $k_i(X_i-q_i)$ has second moment $\sum_i\ex k_i^2 t(q_i)^2$ by orthogonality. For the other part of $p_i-q_i=(X_i-q_i)-(X_i-p_i)$, condition on all bits except $i$. The two values of $R$ differ by $-\ell(p_i)/w$ in the order one minus zero. Taylor expansion about either endpoint and averaging give
+\[
+ \ex[(X_i-p_i)F(R)\mid X_{-i}]
+ =-\frac{b(p_i)}w\,\ex[F'(R)\mid X_{-i}]
+   +O_F\big(t(p_i)^2\ell(p_i)^2/w^2\big).
+\]
+The deterministic case contributes zero. The two candidate coefficients at $q_i$ coincide since
+\[
+ k_i b(q_i)=4k_i^2t(q_i)^3/v=v t(q_i)\ell(q_i)^2/4
+\]
+on the selection. Thus \eqref{proj} follows provided the selected sum of these coefficients divided by $w^3$ tends in mean to $1/4$, and both error quantities
+\begin{align*}
+ &\frac{(\sum_i\ex k_i^2 t(q_i)^2)^{1/2}}{w^2}
+ +\frac{\sum_i\ex |k_i|t(p_i)^2\ell(p_i)^2}{w^4},\\
+ &\frac1{w^3}\sum_i\ex\left(|k_i||b(p_i)-b(q_i)|
+             +k_i^2t(q_i)|p_i-q_i|/v\right)
+\end{align*}
+tend to zero.
+
+Pass to a subsequence on which $p$ has a limit. At an interior limit keep $q_i$ in fixed small closed neighborhoods of the two limiting maximizers inside $(0,1)$. By \eqref{chain} all but a vanishing fraction in mean approach these maximizers, and the mean of $|p_i-q_i|$ over indices tends to zero. Boundedness and continuity give the claims since $w\asymp N^{1/3}$.
+
+At the limit $1/2$ put $K=K(S)$ and $z_i=q_i-1/2$. Here $v\to1$, $w^3\sim4K$. With $\delta(q)=\log2-H(q)$ we have
+\[
+ \sum_i\delta(q_i)/K\to1\text{ in mean},\quad
+ \sum_i\ex z_i^2=O(K),\quad \sum_i\ex z_i^4=o(K),\quad
+ \sum_i\ex |p_i-q_i|^2=O(w).
+\]
+Indeed $\sum_i\ex\delta(q_i)=K+O(w)$ and the martingale difference between $-\log\mu(X)$ and $\sum_i H(q_i)$ has variance $O(K)$ by $t(q)^2\ell(q)^2\ll\delta(q)$. The bound for $z_i^2$ follows from $\delta(q_i)\gg z_i^2$. For the fourth powers, outside any fixed neighborhood of $1/2$ the limiting $g_1$ is bounded below by a positive constant, so the expected exceptional count is $O(w)$. The last bound follows from $B$. Keep $|z_i|\le1/4$, where $k_i=O(|z_i|)$, $k_i b(q_i)=v(\delta(q_i)+O(z_i^4))$ and $|b(p_i)-b(q_i)|\ll|p_i-q_i|$. The latter estimate uses bounded derivatives close to $q_i$ and bounded values farther away. The first error is $O(\sqrt K/w^2+K/w^4)$ using $t(p_i)^2\ell(p_i)^2\ll z_i^2+(p_i-q_i)^2$. The second is $O(\sqrt{Kw}/w^3)$ by Cauchy--Schwarz.
+
+At the limit zero write $\ell=\ell(p)$, so $v\sim\sqrt p\,\ell$, $w^3\sim Np\ell^3$. For $\bar q=\min(q,1-q)$,
+\[
+ g_v(q)/(p\ell)=(1-\sqrt{\bar q/p})^2+o(1)
+\]
+uniformly for bounded $\bar q/p$. The ratio on the left diverges if $\bar q/p\to\infty$. Indeed for $\bar q\to0$ in this case, $va(\bar q)/H(\bar q)\ll\sqrt{p/\bar q}\,\ell/\log(1/\bar q)\to0$, and otherwise entropy is bounded below. Thus all but a vanishing fraction in mean have $\bar q_i/p\to1$, by \eqref{chain}. Select $p/2\le\bar q_i\le2p$. On this selection
+\[
+ \sum_{\rm sel}\ex|p_i-q_i|=o(Np).
+\]
+Here and below random selection means that the indicator is inside expectation. Indeed the squared differences of the two square roots in $B$ sum in expectation to $O(w/\ell)=o(Np)$, while their squared sums total $O(Np)$ by conditioning on the past. Apply Cauchy--Schwarz. Now $k_i=O(\ell^2)$ and $k_i^2 t(q_i)/v=O(\ell^3)$. The modulus of continuity of $b$ is $O(s\log(\ee/s))$ at distance $s$, so the second error vanishes by Jensen. Also $\sum_{\rm sel}\ex t(p_i)^2\ell(p_i)^2=O(Np\ell^2)$ by conditioning, using concavity of $s\log^2(\ee^2/s)$ on $[0,1]$ for the conditionally rarer bit. The first error is $O((Np)^{-1/6}+(Np)^{-1/3})$. The coefficient convergence follows from $\bar q_i/p\to1$ on average on the selection. This proves \eqref{proj} in all three cases.
+
+For a subsequential limiting law $\nu$ of $R$, supported on $[0,\infty)$, \eqref{proj} implies
+\[
+ \liminf\Delta/w\ge \int r\dd\nu+
+ \tfrac14\sup_F\int(2F'-F^2)\dd\nu
+\]
+along a subsequence realizing the lower limit. Denote the supremum by $J_0$. Scaling $F$ and applying the Riesz representation theorem gives $\nu'=-g\nu$ in distributions with $\int g^2\dd\nu\le J_0$ when $J_0$ is finite. Convolve with a Gaussian of variance tending to zero. By Cauchy--Schwarz the square roots of the resulting densities have squared derivative norms at most $J_0/4$. Weak $H^1$ compactness and local strong $L^2$ convergence give $\nu=b_0^2\dd r$, $\int|b_0'|^2\le J_0/4$. Its support forces trace zero at the origin. The unit Dirichlet minimum of $\int_0^\infty(|b_0'|^2+r b_0^2)\dd r$ is $\alp$, with minimizer proportional to $\Ai(r-\alp)$~\cite{airy}. Indeed division by this positive solution and integration by parts leave a nonnegative weighted derivative square on compactly supported tests, and cutoff approximation gives the general statement. This proves \eqref{second}.
+
+
+\subsection{Balls and endpoint gaps}
+
+For $B(N,r)$, permutation symmetry of the positive top eigenvector reduces the adjacency matrix to a tridiagonal matrix with zero diagonal and entries $\sqrt{(N-i)(i+1)}$ between layers $i,i+1$, by counting edges in the normalized layer basis. First use the nominal parameter $p_0=r/N$ with $t_0=t(p_0)$ and $d_0=1-2p_0$. Under the hypotheses of part 1, $r\to\infty$ and $\sqrt N d_0\to\infty$. The first follows by comparison of the log size with that of any fixed radius, and the second by the central limit theorem. We have
+\begin{equation}\label{logsize}
+ \log |B(N,r)|=NH(p_0)-\tfrac12\log (N t_0^2 d_0^2)+O(1).
+\end{equation}
+Use Stirling on the last layer. The sum divided by that layer is $\asymp1/d_0$ by the geometric ratio upper bound and, for $d_0$ small, the last $\lfloor1/d_0\rfloor$ terms, whose ratios to the last layer stay bounded below since $Nd_0^2\to\infty$.
+
+The resulting change of $2Nt_0$ is $o(W(N,p_0))$. In detail, by concavity the decrease is at most the entropy difference divided by $v(p)$, where $NH(p)=\log|B|$. We have $p/p_0\to1$ and $d/d_0\to1$ by \eqref{logsize} and the endpoint entropy expansions. The log error is $o(vW)$ in all three regimes.
+
+Use a smooth compact test $b$ on $(0,\infty)$ at the nodes $(r+1-i)/R_0$, where $R_0=(Nt_0^2/d_0)^{1/3}\to\infty$. On the support, with $j=r+1-i$,
+\[
+ \sqrt{(N-i)(i+1)}
+ =Nt_0-\frac{d_0}{2t_0}j+O(1/t_0+R_0^2/(N t_0^3)).
+\]
+The error is $o(W)$ since $Nt_0^2d_0^2\to\infty$. Subtract the adjacency quotient from $2Nt_0$. The constant part contributes the discrete derivative square with coefficient $Nt_0/R_0^2=W(N,p_0)$ after rescaling. The linear part gives the potential with coefficient $d_0 R_0/t_0=W(N,p_0)$. Riemann sums and approximation of the Airy minimum give the matching bound.
+
+For part 2, suppose along a sequence $\lambda(S)/T\to1$ and $Np\to b_0>0$. Then $\Delta=o(Np\ell(p))$ in \eqref{chain}, so the same sparse estimate on $g_v$ shows that the expected fraction of indices with $\bar q_i$ outside $[p/2,2p]$ tends to zero. Generate the sample sequentially from independent uniforms, always assigning the conditionally less likely bit to the interval $[0,\bar q_i]$. With probability bounded below, at least an arbitrary fixed integer $k>b_0$ of the uniforms are at most $p/2$, by the binomial Poisson limit. The probability of such a hit at any excluded index is $o(1)$ by predictability. Thus with probability bounded below $-\log\mu(X)\ge k\log(1/(2p))$. This contradicts the counting tail $\PP(-\log\mu>L+s)\le\ee^{-s}$ since $L\sim b_0\log(1/p)$.
+
+For part 3, at $K\to0$ use the spectral gap $2$ and squared constant projection at most $\ee^{-K}$ to get $E\ge2(1-\ee^{-K})$. Otherwise suppose $K\to k>0$ bounded and $E-K\to0$. Work in normalized counting measure and rescale $f$ to unit norm there. If $b$ is its squared mean, then
+\[
+ \ee^{-E}\le b\le\ee^{-K}.
+\]
+Indeed the binary log-Sobolev inequality bounds $\Ent(f^2)$ by $E$ (also by the chain rule with $v=1$), and Jensen in the $f^2$ law gives $-\log b\le\Ent(f^2)$. With $\mathcal L$ the cube Laplacian, hypercontractivity~\cite{PS} and Jensen on the nonconstant spectrum give for $s>0$
+\[
+ b+(1-b)\exp(-s E/(1-b))\le\langle f,\ee^{-s\mathcal L}f\rangle
+ \le\|f\|_{1+\exp(-2s)}^2\le\exp(-K\tanh s).
+\]
+In the limit $b=\ee^{-k}$ the constant and linear Taylor terms agree. The coefficient of $s^2$ on the left is $k^2/(2(1-\ee^{-k}))>k^2/2$, a contradiction for small $s$. This finishes Lemma~\ref{universal}.
+
+
+\section{An interpolation at the missing layer}\label{interp}
+
+At an integer ball let
+\[
+ p_0=(r+1)/N,\quad d=1-2p_0,\quad a=d\sqrt N,\quad s=\sqrt{1-d^2}.
+\]
+In this and the next two sections $d$ describes the missing layer $r+1$. We use $0<d<1$ with $R=Np_0\to\infty$ and $Nd^2\to\infty$. The logarithmic parameters will be matched explicitly.
+
+Allow real $N,d$, and choose an integer $M$ with $c_0 R\le M\le c_1 R$ for fixed $0<c_0<c_1<1$. In applications the constants can be chosen, for example, as $1/32,2/3$. Hold $M$ fixed when differentiating. For $1\le k\le M$ set
+\begin{align*}
+ t_k&=d+2k/N,\qquad s_k=d+(2k+1)/N,\qquad
+ b_k=\sqrt{(1+1/N)^2-s_k^2},\\
+ w_k&=2^{-N}\frac{\Gamma(N+1)}
+ {\Gamma(N(1-t_k)/2+1)\Gamma(N(1+t_k)/2+1)} .
+\end{align*}
+Let $J_M$ have zero diagonal and off-diagonal entries $B_k=N b_k/2$ between $k,k+1$ for $k<M$. Define
+\[
+ \cost(N,d)=-\log\sum_{k=1}^M w_k,\qquad
+ \loss(N,d)=N-\lambda_{\max}(J_M).
+\]
+Here $k$ counts the distance in layers from the first excluded layer. We also use the polynomial formulas for $b_0,b_M$ in estimates, distinguishing them from the absent boundary edges. All internal $b_k\asymp s$. The eigenvalue is simple and the positive unit eigenvector is denoted by $f$.
+
+\begin{lemma}\label{cut}
+At an integer ball these formulas differ from $K,E$ by at most $O(\exp(-cR))$ and $O(Ns\exp(-cR))$ respectively for a fixed $c>0$. The same bounds hold for the differences between two admissible cutoffs. The function $\cost$ is strictly increasing in $d$, as is $\loss$ for large $M$.
+\end{lemma}
+\begin{proof}
+The consecutive weight ratio is
+\begin{equation}\label{ratio}
+ w_{k+1}/w_k=(1-t_k)/(1+t_{k+1}).
+\end{equation}
+Beyond a fixed positive fraction of $R$ this is bounded away from one. The omitted weights therefore cost exponentially little relative to the sum. Monotonicity follows from log convexity of $\Gamma$ and strict decrease of all internal $b_k$.
+
+The eigenvalue is $(1+o(1))Ns$ by testing on a growing initial segment of length $o(R)$ and bounding above by the largest row sum. Beyond $c_0 R/2$ each edge has $b_k\le(1-c)s$ for a fixed $c>0$, also in the untruncated integer matrix. The eigenvector equation yields exponential decay from there. Indeed the maximum on a suffix starting at $k$ is at most $(1-c')$ times the maximum on the suffix starting at $k-1$, by the row sum bound on the former suffix. Restricting the longer vector to the shorter matrix now proves the claim by the Rayleigh principle.
+\end{proof}
+
+Define $F(N,K)=\loss(N,d)$ where $\cost(N,d)=K$, and $G(N,L)=N-F(N,N\log2-L)$. We work locally where the solution is in the indicated parameter range. These functions depend slightly on the cutoff. The following estimates also justify changing cutoffs at fixed $K$.
+
+\begin{lemma}[First derivative bounds]\label{rough}
+For $d\to0$, $a=d\sqrt N\to\infty$, uniformly in the cutoff,
+\[
+ \cost=NI(d)+O(\log a),\qquad \loss=NJ(d)+O(a^{2/3}),\qquad
+ F_K=U_K(N,K)+O(K^{-2/3}).
+\]
+If $d$ stays bounded below by a positive constant, put $L=N\log2-\cost$. Then $L\sim NH(p_0)$ and
+\begin{align}
+ G_L(N,L)&=T_L(N,L)(1+O(R^{-2/3})),\label{grad1}\\
+ N|G_N(N,L)-T_N(N,L)|&\ll T(N,L)R^{-2/3}.\label{grad2}
+\end{align}
+On compact subintervals of $0<d<1$, the constants are uniform. The estimates also apply when $d\to1$ and $R\to\infty$.
+\end{lemma}
+
+\begin{proof}
+For the volume derivatives use the real Stirling expansion with differentiated error~\cite{gamma}
+\begin{equation}\label{stirling}
+ \log w_k=-NI(t_k)-\tfrac12\log(\pi N(1-t_k^2)/2)+O(1/R).
+\end{equation}
+The three log gamma remainders have derivatives $O(y^{-2})$ in their respective arguments $y\gg R$. This follows also from the digamma expansion. In the central regime the normalized weights have moments of $k$ of order $j$ bounded by $O_j(d^{-j})$. Indeed \eqref{ratio} gives geometric decay with ratio at most $\exp(-2d)$, and the first $\asymp1/d$ terms are comparable since $Nd^2\to\infty$. Thus $\sum w_k\asymp\exp(-NI(d))/a$ and
+\[
+ \cost_d=NI'(d)+O(1/d)
+\]
+by differentiation of \eqref{stirling} at fixed $N$. For $d$ bounded below, the moments of $k$ are bounded, the sum is comparable to $w_1$, and $1-t_k\asymp p_0$. With $p_0,N$ as independent variables, write $\mathcal A=N\log2-\cost$. Then
+\begin{align*}
+ \mathcal A&=NH(p_0)+O(\log R+\ell(p_0)),\\
+ \mathcal A_{p_0}&=N\ell(p_0)+O(1/p_0),\\
+ N\partial_N\mathcal A\big|_{p_0}&=NH(p_0)+O(1+\ell(p_0)).
+\end{align*}
+For example, the leading term in the last derivative before averaging is $NH(p_0-k/N)+k\ell(p_0-k/N)$, differing from $NH(p_0)$ by $O(k^2/R)$. The logarithmic prefactor contributes $O(1)$. The corresponding $p_0$ derivative of the leading term differs from $N\ell(p_0)$ by $O(k/p_0)$.
+
+For the spectral estimates put $\lambda=N-\loss$. Testing a sine vector on the first $m$ nodes gives
+\[
+ -O(1/s)\le Ns-\lambda\ll Ns/m^2+(dm+m^2/N)/s
+\]
+when $m=o(R)$ and the right side is evaluated up to absolute constants. The lower bound follows from $b_k^2\le s^2+2/N+1/N^2$. Take $m\asymp(Ns^2/d)^{1/3}$, which tends to infinity and is $o(R)$ in both regimes. Then $|\lambda-Ns|\ll a^{2/3}$ at the center and $\ll Ns R^{-2/3}$ away from it. The same respective bounds hold for
+\begin{equation}\label{loc}
+ Ns\Big(1-\sum_{k<M} f_k f_{k+1}\Big)+
+ \frac{N}{s}\sum_{k<M}(s_k^2-d^2) f_k f_{k+1}
+\end{equation}
+by the Rayleigh identity and the difference of the squares of $s$ and $b_k$.
+
+Differentiation of the simple eigenvalue gives
+\begin{equation}\label{hf}
+ \loss_d=N\sum_{k<M}(s_k/b_k)f_k f_{k+1}.
+\end{equation}
+In the central regime \eqref{loc} bounds the weighted mean of $s_k-d$ by $O(a^{2/3}/(Nd))$, since $s_k+d\ge d$. Hence $\loss_d=Nd/s\,(1+O(a^{-4/3}))$. Dividing by $\cost_d$ gives $F_K$ as asserted, since $K\asymp a^2$ and $U_K$ varies smoothly with $K/N$ near zero.
+
+Away from the center, the weighted mean of $s_k-d$ is $O(s^2 R^{-2/3})$. Using \eqref{hf} and differentiating $Nb_k$ at fixed $d$ gives
+\[
+ \lambda_{p_0}=2Nd/s\,(1+O(R^{-2/3})),\qquad
+ N\partial_N\lambda\big|_{p_0}=Ns(1+O(R^{-2/3})).
+\]
+Indeed $N\partial_N b_k|_d=[s_k(s_k-d)-(1+1/N)/N]/b_k$, and $b_k\asymp s$. To pass to $L$, divide the first derivative by $\mathcal A_{p_0}$ and subtract $G_L\, N\partial_N\mathcal A|_{p_0}$ from the second. Replacing $p_0$ by $H^{-1}(L/N)$ on the lower half changes it relatively by $O((1+\log R)/R)$ by the volume estimate. The functions $2t$, $a'/H'$ and $H$ have bounded logarithmic derivatives with respect to $\log p$ away from $1/2$. Here $a'(p)$ denotes the derivative of $2t(p)$. Since $H(p)a'(p)/H'(p)\ll t(p)$ in this range, the errors give \eqref{grad1}--\eqref{grad2}.
+\end{proof}
+
+In particular the inverse in $F$ exists locally by strict monotonicity and the derivative bounds. In each application it exists throughout the path being integrated. For $K=o(N)$ tending to infinity one brackets the solution by fixed multiples of $\sqrt{2K/N}$ by the volume estimate. Away from the center use the same estimate for $\mathcal A$ at nearby relative multiples of $H^{-1}(L/N)$ bounded below $1/2$. In either case choose $M$ by the nominal value of $R$ on a short interval. Changing the cutoff at fixed volume or matching a true integer ball to $F$ costs $O(Ns\exp(-cR))$ by Lemma~\ref{cut} and the derivative bounds, reducing $c$ if necessary. In the central regime we join intervals with geometrically increasing dimensions, so the sum of these errors is exponentially small in the smallest dimension. On paths with $R$ staying between fixed multiples of its initial value only boundedly many such changes are needed.
+
+
+\section{The derivative at fixed volume}\label{sharp}
+
+\begin{proposition}\label{derivative}
+For $K\to\infty$ with $K=o(N)$ and $z=\sqrt{2K}$,
+\begin{equation}\label{der}
+ N F_N(N,K)=\frac{z}{2\sqrt N}-\frac{z^4}{24N}
+             +o\left(\frac z{\sqrt N}+\frac{z^4}{N}\right)
+\end{equation}
+on each interpolation interval. All errors are uniform in the allowed cutoffs.
+\end{proposition}
+
+In the proof a dot denotes $N\partial_N$ holding $a=d\sqrt N$ fixed. We have $a\sim z$ by Lemma~\ref{rough}. We first compute the volume term, then the spectral term.
+
+\subsection{The volume correction}
+
+Use brackets $[\,\cdot\,]$ for averages with weights proportional to $w_k$. Multiplying $w_k-w_{k+1}=t_k w_k+t_{k+1}w_{k+1}$ by $k$ and summing gives
+\[
+ [(2k-1)t_k]=1+O(\exp(-cN)).
+\]
+The end error is exponentially small by Lemma~\ref{cut}. Since $\dot t_k=-t_k+d/2$, \eqref{stirling} yields
+\begin{align*}
+ \dot{\log w_k}
+ &=-\tfrac12+N\{(t_k-d/2)I'(t_k)-I(t_k)\}+O(t_k^2+1/N)\\
+ &=-\tfrac12+k t_k+
+ N\{t_k^4/4-d t_k^3/6\}+O(Nt_k^6+t_k^2+1/N).
+\end{align*}
+Here the dot over a logarithm means its full derivative. By the moment bounds following \eqref{stirling}, $[t_k^j]\sim d^j$ for each fixed positive integer $j$. Therefore
+\begin{equation}\label{vold}
+ -\dot{\cost}=\frac d2+\frac{Nd^4}{12}+o(d+Nd^4).
+\end{equation}
+The first term comes from the $-1$ in $2k-1$. Treating the volume cutoff as the zero boundary of the radial matrix would miss it.
+
+\subsection{A discrete virial identity}
+
+Now let $\av{u}=\sum_{k=1}^M u_k f_k^2$ and $\lambda=N-\loss$. Form a skew matrix $D$ with entries $(k+1/2)B_k$ above the diagonal and their negatives below, all others zero. The second off-diagonal entries of $[D,J_M]+J_M^2$ vanish, where $[D,J_M]=D J_M-J_M D$. Its diagonal at $k$ is
+\[
+ 2(k+1)B_k^2-2(k-1)B_{k-1}^2
+ =N^2+2N-N^2(t_k^2+t_k(t_k-d))
+\]
+except that at $k=M$ one subtracts $2(M+1)B_M^2$ on the right. At the first node the missing term has coefficient zero. The expectation of the commutator in an eigenvector vanishes. It follows that for
+\[
+ P(x)=N(x^2-dx/2)-1
+\]
+we have the exact identity
+\begin{equation}\label{virial}
+ \av{P(t_k)}=\loss-\frac{\loss^2}{2N}
+              -\frac{M+1}{N}B_M^2 f_M^2 .
+\end{equation}
+The last term is exponentially small. The half-integer in $D$ ensures the boundary cancellation at the first node.
+
+We need a fourth moment with its leading constant. For clarity write $y_k=t_k^2-d^2\ge0$. With absent outer edges assigned weight zero, the form of $N-J_M$ is
+\[
+ \sum_{k<M} B_k(f_k-f_{k+1})^2+\sum_k V_k f_k^2,\qquad
+ V_k=N-B_k-B_{k-1}.
+\]
+It satisfies $V_k\ge NJ(d)+cNy_k-C$, by concavity of the square root and the two midpoint formulas for $b$. At a missing edge dropping that edge only raises $V_k$. Thus $\av{y_k}\ll a^{2/3}/N$ by Lemma~\ref{rough}. Testing the eigenvalue equation with $y_k f_k$ gives
+\[
+ c N\av{y_k^2}\le (\loss-NJ(d)+C)\av{y_k}+O(1/N).
+\]
+Indeed on each edge the difference product equals a nonnegative gradient square times the mean of the two $y$ values, plus $(y_k-y_{k+1})(f_k^2-f_{k+1}^2)/2$. The latter terms telescope with coefficients $B_k(y_{k+1}-y_k)=2b_k s_k$ whose successive differences are $O(1/N)$. At the first node the sign of that contribution to the gradient product must be kept. Explicitly it contributes $-b_1 s_1 f_1^2$, which is absorbed by the surplus of the missing boundary potential $B_0 y_1 f_1^2$ for large $N$ since $B_0 y_1=2b_0(d+1/N)$. The final contribution is nonnegative. This proves $\av{y_k^2}\ll a^{4/3}/N^2=o(d^4)$.
+
+\subsection{The spectral correction}
+
+Differentiating $N b_k$ at fixed $a$ gives
+\begin{equation}\label{edot}
+ \dot{\loss}=\loss-\sum_{k<M}\frac{P(s_k)-1/N}{b_k} f_k f_{k+1}.
+\end{equation}
+The eigenvector equation at the two ends of each edge and the exact midpoint formula for the quadratic $P$ give
+\[
+ \sum_{k<M} P(s_k)b_k f_k f_{k+1}
+  =(1-\loss/N)(\av{P(t_k)}-1/N).
+\]
+Furthermore
+\begin{equation}\label{residual}
+ \sum_{k<M} P(s_k)\frac{1-b_k^2}{b_k} f_k f_{k+1}
+       =\left(\tfrac12+o(1)\right)Nd^4 .
+\end{equation}
+To verify this, use $1-b_k^2=s_k^2-2/N-1/N^2$. The measure with masses $f_k f_{k+1}$ has mass tending to one by \eqref{loc}. Under it $s_k^2/d^2\to1$ in $L^2$ by the fourth moment just proved, since $s_k$ lies between $t_k$ and $t_{k+1}$ and $2 f_k f_{k+1}\le f_k^2+f_{k+1}^2$. Thus $P(s_k)/(Nd^2)\to1/2$ and $(1-b_k^2)/d^2\to1$ in $L^2$. The bounded $1/b_k$ tends to one in measure. These facts give \eqref{residual}.
+
+Since $\loss\sim Nd^2/2$ and $1/N=o(Nd^4)$, inserting \eqref{virial} in \eqref{edot} yields
+\begin{equation}\label{specd}
+ \dot{\loss}=\frac{3\loss^2}{2N}-\frac{Nd^4}{2}+o(Nd^4)
+          =-\frac{Nd^4}{8}+o(Nd^4).
+\end{equation}
+Finally $NF_N=\dot{\loss}-F_K\dot{\cost}$ and $F_K\to1$. Combining \eqref{vold} and \eqref{specd} proves Proposition~\ref{derivative}.
+
+
+\subsection{The Airy displacement of the transition}\label{fine}
+
+The leading derivative vanishes at the proposed optimum. The following expansion resolves its next sign. Put $C=2^{1/3}\alp$ and $u=z^3/\sqrt N$.
+
+\begin{proposition}\label{fineprop}
+Uniformly for $u$ in compact subintervals of $(0,\infty)$ and $z\to\infty$,
+\begin{equation}\label{refined}
+ z^2 N F_N=\frac u2-\frac{u^2}{24}
+    +Cz^{-4/3}\left(\frac u3-\frac{u^2}{9}\right)+o(z^{-4/3}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Here $d\asymp a^{-2}$ and $a=z+O(\log z/z)$. Write $\eta=a^{-4/3}$. By the ball estimate in Lemma~\ref{universal},
+\begin{equation}\label{secondE}
+ \loss=Nd^2\left(\tfrac12+C\eta+o(\eta)\right).
+\end{equation}
+In fact $NJ(d)=Nd^2/2+O(Nd^4)$ and $W\sim 2^{1/3}a^{2/3}$, with the $O(\log a)$ volume adjustment negligible. The estimate extends from integer balls to the interpolation by rounding $N$ and the missing layer by at most one. On a common cutoff \eqref{hf} gives $\loss_d=O(Nd)$ and differentiating $Nb_k$ at fixed $d$ gives $\partial_N\loss|_d=O(1)$. Thus rounding changes the loss by only $O(1)$.
+
+Set $l_k=t_k/d-1$, $m_k=s_k/d-1$. The fourth moment estimate gives $\av{l_k^2}=O(\eta^2)$. Inserting \eqref{secondE} into \eqref{virial} gives
+\[
+ \av{l_k}=\tfrac23 C\eta+o(\eta),
+\]
+since $P(t_k)=Nd^2(1/2+3l_k/2+l_k^2)-1$. The same first moment holds for $m_k$ with edge masses $f_k f_{k+1}$. Indeed $\sum b_k m_k f_k f_{k+1}=(\lambda/N)\av{l_k}$ by midpoint linearity. On edges with $s_k\le2d$ we have $b_k=1+O(d^2)$ and on the rest the weighted fourth moment of $m_k$ is $O(\eta^2)$ by the bound on $(t_k^2-d^2)^2$. Also $\sum f_k f_{k+1}=1+O(a^{2/3}/N)$ by \eqref{loc}. Thus for either factor $b_k$ or $1/b_k$, replacing it by one against any polynomial of degree at most four in $m_k$ costs $o(\eta)$ in these edge averages.
+
+It follows from \eqref{hf} and the volume derivative that $F_K=1+2C\eta/3+o(\eta)$. In \eqref{residual} the polynomial to average after division by $Nd^4$ is
+\[
+ (\tfrac12+\tfrac32 m_k+m_k^2)(1+m_k)^2
+    =\tfrac12+\tfrac52 m_k+O(m_k^2+m_k^4),
+\]
+up to a mean error $O(a^{-2})$ from the constant terms of the two factors. Thus the right side of \eqref{residual} becomes $Nd^4(1/2+5C\eta/3+o(\eta))$. Subtracting this from $3\loss^2/(2N)$ in \eqref{specd} gives
+\[
+ \dot{\loss}=Nd^4(-1/8-C\eta/6+o(\eta)).
+\]
+Here the other errors are $O(1/N+\loss^3/N^2)$ plus exponentially small terms, hence $o(Nd^4\eta)$. In \eqref{vold} the moment errors are relatively $O(a^{-2})$ since $[k^j]\ll_j d^{-j}$, and the Taylor errors also have relative size $O(a^{-2})$ or smaller. Combining terms gives
+\[
+ NF_N=d/2-Nd^4/24+C\eta(d/3-Nd^4/9)+o(d\eta).
+\]
+Replacing $a$ by $z$ in the scaled expression costs $O(\log z/z^2)=o(z^{-4/3})$. This proves \eqref{refined}.
+\end{proof}
+
+
+\section{Optimizing and rounding the active dimension}\label{round}
+
+Fix $K\to\infty$ with $K=o(n)$. We compare $F(m,K)$ over real $m\le n$ with $m/K\to\infty$. Put $u=z^3/\sqrt m$, so $u\ge\gamma_n$. The word minimum below allows the exponentially small errors from patching cutoff intervals.
+
+\begin{lemma}\label{continuous}
+For $\gamma_n\to\gamma<\infty$ the largest decrease from $F(n,K)$ is
+\[
+ z^{-2}\big((12-\gamma)_+^2/24+o(1)\big).
+\]
+If $\gamma<12$, attaining this to $o(z^{-2})$ requires $u\to12$. If $\tau_n\to\tau$ as in Theorem~\ref{fineintro}, the largest decrease is
+\[
+ z^{-14/3}\big((\tau-24C)_+^2/24+o(1)\big).
+\]
+For $\tau>24C$ attaining this to $o(z^{-14/3})$ requires $z^{4/3}(12-u)\to24C$. In either formula with positive limiting coefficient a feasible integer ball times a full cube attains the claimed precision.
+\end{lemma}
+
+\begin{proof}
+First suppose $u$ stays bounded. By \eqref{der}, using $\dd\log m=-2\dd u/u$,
+\begin{equation}\label{integrate}
+ z^2(F(m,K)-F(n,K))=Q(u)-Q(\gamma_n)+o(1).
+\end{equation}
+The derivative error after changing variables is $o(1+u)$ uniformly, so even $\gamma_n\to0$ causes no problem. If $u$ becomes large, \eqref{der} gives a strictly negative dimension derivative of magnitude at least $c z^4/m$ in logarithmic dimension. Integrate first to any sufficiently large fixed $u$, then use this sign. The errors in changing cutoffs sum to $O(\exp(-c' m))$ by Lemma~\ref{cut}. Minimizing the quadratic gives the first assertion.
+
+In the finer scaling write $\sigma=z^{4/3}(12-u)$. For bounded $\sigma$ equation \eqref{refined} gives
+\[
+ z^{14/3}\big(F(m,K)-F(n,K)\big)
+   =\frac{(\sigma-24C)^2-(\tau_n-24C)^2}{24}+o(1).
+\]
+Indeed $\partial_u(z^2 F)=u/12-1+C z^{-4/3}(2u/9-2/3)+o(z^{-4/3})$. For $u\ge12+C_0 z^{-4/3}$ with large fixed $C_0$ this derivative is positive by \eqref{refined} near $12$ and by \eqref{der} farther away. This proves localization and the second minimum formula. The same signs give a strict decrease when $\gamma_n\to12$ and $\tau_n\to+\infty$ by comparing first at $\sigma=24C$ and integrating. In that case the gain is asymptotic to $(12-\gamma_n)^2/(24 z^2)$.
+
+\heading{Rounding within the fine scale.}
+It is important that the chosen block and its radius can both be integers. In the leading regime target $u=12$. In the finer regime and the case $\tau_n\to+\infty$ target $u=12-24C z^{-4/3}$. Let $N_0$ be the corresponding dimension. We will find even dimension $m=N_0+O(z^4)$ for which the cost of rounding the radius is $O(z^{-5})$. The change $O(z^{-2})$ in $u$ is negligible also for the finer formula. The selected dimension is below $n$ since $n-N_0\gg z^{14/3}$ or larger in the cases in question.
+
+Use a common cutoff near $N_0\asymp z^6$. Write $a(N)$ for the volume-matched parameter, and $w(N)=a(N)\sqrt N$. Since $-\dot{\cost}=O(z^{-2})$ and $\cost_a\sim z$, one has $N a'(N)=O(z^{-3})$. Invert $w(N)=2l$ for real $l$ and put $Y(l)=N/2$. Then
+\[
+ Y'(l)=\frac{2\sqrt N}{a(N)}+O(z^{-2})
+       =\frac{4l}{a(N_0)^2}+O(z^{-2})
+\]
+throughout $|l-w(N_0)/2|\le C_1 z^2$ for any fixed $C_1$. Indeed the corresponding changes in $N,a$ are $O(z^4),O(z^{-5})$. The leading linear function of $l$ takes an integer value $h$ at some real $l_0$ within $O(z^2)$ of the target. For $l_0+z\le l\le l_0+4z$, the increasing function $Y(l)-hl$ has increments on the integer lattice bounded above and below by positive constants times $1/z$, and its total change tends to $30$. Consequently there is an integer $l$ for which $Y(l)$ has fractional part in $[1/z,C_2/z]$ with a fixed sufficiently large $C_2$. This uses the first crossing of an integer plus $1/z$.
+
+Set $m=2\lfloor Y(l)\rfloor$ and $r=m/2-l-1$. Then $m d$ for this integer ball is $2l$ whereas $w(m)$ is smaller by an amount comparable to $z^{-3}$, since $w'(N)\asymp z^{-2}$. The excess in $\cost$ is comparable to $z^{-5}$ by $\cost_d\sim Nd\asymp z^4$. Its positive sign survives the exponentially small truncation error. Thus the ball fits and its loss differs from $F(m,K)$ by $O(z^{-5})$ by Lemma~\ref{rough}. This is $o(z^{-14/3})$, as needed.
+\end{proof}
+
+
+\section{From symmetric sets to balls}\label{radial}
+
+A symmetric factor can omit layers, including layers close to the center of its ball. We show why such omissions cannot change our comparisons at any power of the relevant parameter.
+
+\begin{lemma}\label{fill}
+Let $S$ be a symmetric set in $Q_N$, $NH(p)=L(S)$, $d=1-2p$, $R=Np$, $K=K(S)$. Suppose $R,K\to\infty$ and
+\[
+  \lambda(S)\ge T(N,L(S))-C_0 W(N,p)
+\]
+for fixed $C_0$. Write $D_0=(Nt(p)^2/d)^{1/3}$ and $H_0=Nt(p)^2d^2$. After reflection if necessary, a consecutive run of layers of $S$ attaining its top eigenvalue ends at an index $b<N/2$ and has length at least $cD_0$. For this run $P$ we have
+\[
+ \lambda(S)=\lambda(P)\le\lambda(B(N,b)),\qquad
+ |P|\ge (1-\exp(-cH_0^{1/3}))|B(N,b)|.
+\]
+Here and below $c>0$ may decrease between occurrences.
+\end{lemma}
+
+\begin{proof}
+Different runs have no edges between them. The top eigenvalue of any run is that of its radial matrix by averaging a nonnegative eigenvector over coordinate permutations. Take a maximizing run of length $D$ and reflect it so its midpoint is at most $N/2$. If $A$ is twice the greatest edge weight in the run, then
+\[
+ \lambda(S)\le A\cos(\pi/(D+1)),\qquad A\le N+1 ,
+\]
+by comparison with a constant weight path and the sine eigenvector. The single-layer case is impossible eventually since $W/T=1/(2D_0^2)\to0$.
+
+First let $d\to0$, so $H_0\asymp K$. Since $\lambda(S)\ge N-O(Nd^2)$ we get $D\gg1/d$. If $b\ge N/2$ the run contains at least a constant times $1/d$ layers immediately below the middle, hence has fraction $\gg1/(d\sqrt N)\asymp K^{-1/2}$ by Stirling. This is impossible. Put $d_b=1-2b/N$. If $d_b\le d$, the last $\gg1/d$ layers give by the same estimate
+\[
+ \ee^{-K}\gg\frac{\exp(-NI(d_b))}{d\sqrt N}
+\]
+since their exponents differ by $O(1)$. Thus $NI(d_b)\ge K-O(\log K)$, giving $d_b\sim d$ in this case. Since $J'/I'$ is bounded near zero we get $A\le T+O(1+\log K)=T+o(W)$ by the edge formula. For $d_b>d$ the same upper bound follows directly by monotonicity on the lower half.
+
+Now suppose $d$ stays bounded below. The run cannot contain a middle layer since $K\gg N$. Again $b<N/2$. If $b\ge Np$, the last layer and Stirling imply
+\[
+ NH(b/N)\le NH(p)+O(\log(b+1)).
+\]
+This first gives $b\sim Np$ by the endpoint expansion of $H$ or strict monotonicity in the interior, since $b$ tends to infinity and $NH(b/N)\gg b$. Then $b-Np=O(\log R)$ by the mean value theorem. Thus $d_b\gg d$ and $A\le T(1+O((1+\log R)/R))=T+o(W)$. For $b<Np$ the same upper bound again follows directly.
+
+In both cases the cosine bound now forces $D\gg D_0$. By shifting layers by $D$ and using successive binomial ratios, the fraction of $B(N,b)$ lost below the run is at most
+\[
+ \left(\frac b{N-b+1}\right)^D\le\exp(-2d_bD)
+ \le\exp(-cH_0^{1/3}).
+\]
+Here $dD_0=H_0^{1/3}$. Filling those layers proves the assertion.
+\end{proof}
+
+In particular the covering ball for the selected run has log size at most $L(S)+O(\exp(-cH_0^{1/3}))$. This is a one-sided estimate. There is no assumption that the other runs occupy a negligible fraction of $S$.
+
+
+\section{Excluding additional factors near full entropy}\label{center}
+
+We prove the assertions with $K\to\infty$ and $K=o(n)$. In this section the parameter $p$ of Lemma~\ref{universal} tends to $1/2$ and $W\sim(4K)^{1/3}$.
+
+\heading{A single large factor.}
+Suppose a product has total loss at most the loss of $B(n,j)$. Its total log inverse fraction lies between $K$ and $K+o(K)$, since $U(n,K)=K+O(K^2/n)$ and the total cost is at least the log inverse fraction. No partition of the factors into two groups can give both groups log inverse fractions comparable to $K$. Indeed each group must have dimension much larger than $K$, since otherwise strict convexity gives $U(N,K_i)\ge(1+c)K_i$ for that group. Lemma~\ref{universal} applied to the two groups now gives a combined cost at least
+\[
+ U(n,K)+(\alp-o(1))\big((4K_1)^{1/3}+(4K_2)^{1/3}\big)
+\]
+by convexity and monotonicity of $U$. This contradicts the cost of the ball. By grouping successively, one factor must therefore carry $(1-o(1))K$. For the enlarged class $S\times A$ with $K(S)\ge\eta K$ it is the designated symmetric factor.
+
+Write $m$ for the dimension of this symmetric factor $S$, $K_1$ for its log inverse fraction, $l=n-m$ and $Q=K(A)=o(K)$ for the combined remaining factor. We have $m/K\to\infty$ and $K_1\ge K-Q$. The shortfall of $S$ from $T$ is $O(K^{1/3})$ by convexity of $U$ and the original ball estimate. Lemma~\ref{fill} gives a ball whose loss is no larger and whose log inverse fraction is at least $K_1-O(\exp(-c K^{1/3}))$. Its log inverse fraction is at most the loss, hence $\sim K$. Monotonicity and Lemmas~\ref{rough} and~\ref{cut} therefore give the following lower bound on total loss minus the original ball loss, including $l=0$ with $Q=E(A)=0$.
+\begin{equation}\label{compare}
+ F(m,K-Q)-F(n,K-Q)+E(A)
+ -\big(1+O(K/n+K^{-2/3})\big)Q
+ +c(K_1-K+Q)-O(\exp(-c' K^{1/3})).
+\end{equation}
+Here $c>0$ is absolute. The term in $Q$ uses the derivative on the original dimension. By Lemma~\ref{universal} the excess $E(A)-Q$ is at least $c Q$ for bounded $Q$, with the constant depending on the bound. For $Q\to\infty$ it is at least $c Q^{1/3}$, since either $Q/l\to0$ and \eqref{second} applies, or $Q/l$ stays bounded below along a subsequence and $U(l,Q)$ alone suffices. We interpret the excess as zero if $Q=0$.
+
+When $l=0$ and $\liminf\gamma_n>0$, the run in Lemma~\ref{fill} ends at $b\le j$. Indeed the relative volume increase from radius $j$ to $j+1$ is $\gg \sqrt{K/n}\gg K^{-1}$ by the layer ratio and \eqref{logsize}. This exceeds the possible omission. The run is then contained in a ball of radius $j$ and can tie only if it is that entire ball, by strict Perron monotonicity. There is then no room for any other run. This handles $l=0$ for all exact exclusions below.
+
+\subsection{Bounded transition parameter}
+
+If $\gamma_n$ stays bounded then $K/n=O(K^{-2})$. Consequently the error multiplying $Q$ in \eqref{compare} is absorbed by half the excess for all large indices. Lemma~\ref{continuous} at $K-Q$ bounds the possible improvement by $O(1/K)$. It follows for a winning or tying product that
+\[
+ Q=O(1/K),\qquad K_1-K+Q=O(1/K).
+\]
+Replacing $K$ by $K-Q$ now changes $\gamma_n$ by $O(K^{-2})$, and changes $\tau_n$ by $o(1)$ in the fine regime. Applying Lemma~\ref{continuous} again proves the upper bounds in \eqref{gaineq} and \eqref{finegain}. The matching integer competitors were constructed in that lemma. Its localization statements force $m\sim z^6/144=K^3/18$ when $\gamma<12$, and $1-m/n\sim(\tau-24C)z^{-4/3}/6$ when $\tau>24C$. Equality to leading precision in the gain forces the nonnegative excess terms to be negligible on that scale, giving $Q=o(1/K)$ and $K_1=K+o(1/K)$.
+
+For an exact exclusion, suppose either $\liminf\gamma_n>12$ or $\gamma_n\to12$ with $\limsup\tau_n<24C$. The same conditions hold at $K-Q$ by the preceding bounds. Propositions~\ref{derivative} and~\ref{fineprop} give a strictly negative logarithmic dimension derivative throughout $[m,n]$, of magnitude at least $c z^{-10/3}$. Indeed near $12$ the sign follows from the refined formula and the fixed separation of $\tau_n$ from $24C$ on the indicated side. Farther away use \eqref{der}. In these cases $n\asymp z^6$. Integration therefore gives a positive first difference in \eqref{compare} of at least $c z^{-10/3}/n$ up to exponentially small errors. Even a single removed coordinate costs more than these errors. This proves strict exclusion for $l>0$.
+
+\subsection{Diverging transition parameter}
+
+Take $l>0$. Here $n=o(K^3)$ and $K=o(n)$. The first difference in \eqref{compare} is at least $cK^2 l/(mn)$ up to exponential errors by \eqref{der}. This again proves strict exclusion for bounded $Q$. For $Q\to\infty$ the $O(K^{-2/3})Q$ error is $o(Q^{1/3})$. If $l/n$ divided by $Q/K$ tends to infinity, the dimension cost absorbs the remaining $O(KQ/n)$ error. If $Q/l$ stays bounded below then the linear excess in $E(A)$ suffices. It remains, by passage to subsequences, to consider
+\[
+ l/n=O(Q/K),\qquad Q/l\to0 .
+\]
+
+In this case compare $F-U$ along the segment from $(n,K)$ to $(m,K-Q)$. Uniformly there
+\begin{equation}\label{gradcenter}
+ |F_K-U_K|\ll K^{-2/3},\qquad
+ |F_N-U_N|\ll K^{1/3}/n .
+\end{equation}
+For the second bound differentiate at fixed $d$. Equation \eqref{loc} gives $N\partial_N\loss|_d=NJ(d)+O(K^{1/3})$ since $s_k(s_k-d)\le s_k^2-d^2$ and $b_k\asymp1$. The same differentiation of \eqref{stirling} gives $N\partial_N\cost|_d=NI(d)+O(1)$ by the weight moment bounds. Subtract $F_K$ times the second expression from the first and use $|K-NI(d)|=O(\log K)$ and Lemma~\ref{rough}. Equivalently, the leading term $NJ(d)-F_K NI(d)$ differs from $U(N,K)-U_K(N,K)K$ by $O(K^{1/3})$. Homogeneity proves \eqref{gradcenter}.
+
+The change of $F-U$ is now $O(QK^{-2/3})=o(Q^{1/3})$. By convexity,
+\[
+ U(m,K-Q)+U(l,Q)\ge U(n,K).
+\]
+The remaining factor costs at least $U(l,Q)+cQ^{1/3}$ by Lemma~\ref{universal}. This is a strict loss compared with the original ball, as required.
+
+
+\section{Interior and sparse radii}\label{outer}
+
+It remains to exclude improvements for $j\to\infty$ when $j/n$ stays bounded away from $1/2$. Here it is simpler to use $L=\log|B(n,j)|$. Write $p=H^{-1}(L/n)$ on the lower half, $R=np\to\infty$, $T=T(n,L)$ and $W=W(n,p)$. We have $R\sim j$, $W\asymp T R^{-2/3}$ and $p$ stays bounded away from $1/2$.
+
+\subsection{Concentration under the entropy tangent}
+
+Let $b=T_L(n,L)$ and $a_0=T_N(n,L)$, both positive. For a group of factors of dimension $l$ and log size $Q$ the linear allowance is $a_0l+bQ$. Its difference from $T(l,Q)$ is nonnegative. Put
+\[
+ \theta=l/n,\qquad \rho=Q/L,\qquad \xi=\theta+\rho .
+\]
+When $\xi>0$, if
+\begin{equation}\label{tangent}
+ a_0 l+b Q-T(l,Q)=o(\xi T),
+\end{equation}
+then $\theta/\xi,\rho/\xi\to1/2$ and $H^{-1}(Q/l)/p\to1$.
+
+For an interior limit of $p$ this follows by strict concavity and compactness after division by $\xi$. At $p\to0$, $a_0 n/T\to1/2$ and $bL/T\to1/2$. If $\rho/\theta$ tends to a finite positive $u$, then $p'=H^{-1}(Q/l)$ satisfies $p'/p\to u$ by the endpoint expansion of $H$, and $T(l,Q)/(\xi T)\to\sqrt u/(1+u)$. If $\rho/\theta\to0$ then $p'/p\to0$ and this last normalized value tends to zero. If $\rho/\theta\to\infty$, then $p'/p\to\infty$ and
+\[
+ \frac{T(l,Q)}{\rho T}=\frac{t(p')H(p)}{t(p)H(p')}\to0 .
+\]
+For $p'\to0$ this follows from $\sqrt{p/p'}\log(1/p)/\log(1/p')\to0$, and otherwise it is immediate. The zero-size-log case $Q=0$ gives zero reward. This proves \eqref{tangent}'s implication.
+
+For a competing product with eigenvalue at least the original ball's, the sum of the tangent shortfalls, the unused budget times $b$, and each group's actual spectral shortfall from $T(l,Q)$ is at most $(\alp+o(1))W$ by Lemma~\ref{universal}. In particular every group occupying a positive fraction of the coordinates satisfies \eqref{tangent}. A split into two such groups of limiting proportions $\theta,1-\theta$ is impossible. The total spectral shortfall would be at least
+\[
+ (\alp-o(1))W\{\theta^{1/3}+(1-\theta)^{1/3}\}
+\]
+by \eqref{second}, a contradiction. Grouping successively as before produces a single symmetric factor $S$ of dimension $m=n-o(n)$ using log size $L_1\sim L$. In the enlarged class with a specified symmetric factor of dimension at least $\eta n$, this is that factor.
+
+By the same tangent accounting the shortfall of $S$ from $T(m,L_1)$ is $O(W)$. We may apply Lemma~\ref{fill} since its parameters $mp_1$ and $W(m,p_1)$, with $mH(p_1)=L_1$, are asymptotic to $R,W$ by \eqref{tangent}. It gives a run ending at radius $r$ whose covering ball has log size at most $L_1+O(\exp(-cR^{1/3}))$. The covering ball has log size asymptotic to $L$ since its eigenvalue is at least $(1-o(1))T$, by concavity of the profile and the fact that $T_L L/T$ is bounded below. If $m=n$, we must have $r\le j$ because increasing $j$ by one would increase the volume by a factor bounded away from one. Thus only the entire ball can tie, by strict Perron monotonicity and the size constraint.
+
+\subsection{The remaining coordinates}
+
+Use $l=n-m$, $Q=L(A)$, $\xi=l/n+Q/L=o(1)$ for the remaining factor $A$. Assume $l>0$. By \eqref{grad1}--\eqref{grad2}, the change of $G-T$ on the segment from $(n,L)$ to $(m,L-Q)$ is $O(\xi T R^{-2/3}+T\exp(-cR))$. Indeed the parameters $p$ and $R$ stay relatively close to the initial ones, $T_L L\ll T$, and the dimension also stays relatively close. Also $G$ is increasing in the log size, so $L_1\le L-Q$ and the covering ball estimate give the necessary bound
+\begin{equation}\label{necessary}
+ 0\le a_0 l+b Q-\lambda(A)
+ \ll \xi T R^{-2/3}+T\exp(-cR^{1/3})
+\end{equation}
+by the supporting inequality for $T(m,L-Q)$.
+
+Suppose first $\xi R$ stays bounded below. Equation \eqref{necessary} gives \eqref{tangent}, so $l/n\sim Q/L\sim\xi/2$ and $p'/p\to1$. If $\xi R\to\infty$, Lemma~\ref{universal} gives
+\[
+ T(l,Q)-\lambda(A)\gg T R^{-2/3}\xi^{1/3}
+\]
+which contradicts \eqref{necessary}. If $\xi R$ stays bounded as well, at a sparse limit $lp'$ stays in a compact subinterval of $(0,\infty)$. Part 2 of Lemma~\ref{universal} now gives a shortfall comparable to $\xi T$, again impossible. At an interior limit the dimension $l$ is bounded and the entropy bound for the remaining factor is strict. Indeed equality in \eqref{chain} would require $q_i$ to be an interior nonuniform maximizing probability up to orientation at every past, hence full support of $\mu$, contrary to $Q/l$ staying away from $\log2$. Finiteness of the possibilities completes this case.
+
+Finally let $\xi R\to0$, which requires $p\to0$. Then $\lambda(A)\le a_0 l+bQ=o(T/R)$. If the covering radius $r$ is at most $j-1$, even the full-dimensional ball of that radius loses $\gg T/R$ against $B(n,j)$. To see this embed the radial test for radius $j-1$ one layer higher. Each nonzero edge coefficient grows by the factor
+\[
+ \sqrt{(1-1/(n-i))(1+1/(i+1))}\ge1+c/j\qquad (0\le i\le j-2)
+\]
+for large $n$, and the radius $j-1$ eigenvalue is comparable to $T$ by the last edge and the entropy bound. Otherwise $B(m,j)$ already has size at least $(1-lj/n)|B(n,j)|$, by the union bound on the removed coordinates of a uniform sample of $B(n,j)$. Since $lj/n\to0$ and the run fills a $1-o(1)$ fraction of its covering ball, $A$ must be a singleton. A radius larger than $j$ cannot fit by the ratio of successive layers. A radius $j$ ball with the other bits fixed is a proper induced subset of $B(n,j)$ and loses strictly by Perron positivity. This proves the outer exclusion.
+
+\section{Completion of the transition theorems}\label{completion}
+
+For bounded $j$ we use the eventual exact theorem of~\cite{BLL} for each fixed radius, and the singleton case is immediate. For $K$ bounded and $j\le n/2$ the ball fraction stays in a compact subinterval of $(0,1)$ for large $n$. We give the short binary argument for strict improvement in Section~\ref{bounded} below.
+
+For the other cases, the preceding estimates apply along every subsequence after passing to limits of the indicated parameters. If $n/2-j\sim c n^{2/3}$ for $c>0$, then
+\[
+ \gamma_n=8\left(\frac{n/2-j}{n^{2/3}}\right)^3
+         +O(n^{-1/3}\log n).
+\]
+This follows from \eqref{logsize} and the Taylor expansion of $I$. If the normalized distance tends to zero or infinity in the central regime with $K\to\infty$, $\gamma_n$ tends to zero or infinity respectively. The sign switch at $12$ therefore gives Theorem~\ref{main}. If the distance is $c_* n^{2/3}-b n^{4/9}$ for bounded $b$, then
+\[
+ \tau_n=24 c_*^2(2c_*)^{4/3} b+o(1).
+\]
+For $|b|\to\infty$ with the normalized distance still tending to $c_*$, the ratio to the indicated linear term tends to one. The fine sign test at $24C$ proves Theorem~\ref{fineintro}. This also proves the stated uniformity by contradiction along sequences. The hypotheses on an arbitrary remaining factor were used only to identify the large symmetric factor in the two grouping arguments.
+
+
+\section{Positive volume fractions}\label{bounded}
+
+We finish the central case with $K$ bounded. Pass to a subsequence on which the fraction tends to $\theta\in(0,1/2]$. Let $\bar\Phi$ be the standard Gaussian upper tail and $\bar\Phi(t)=\theta$. The central limit theorem gives $a_n=(n-2j-2)/\sqrt n\to t\ge0$. Define
+\[
+ e(t)=\inf_{\|u\|_2=1,\ u(t)=0}
+ \int_t^\infty \left(2|u'|^2+(x^2/2-1)|u|^2\right)\dd x
+\]
+on the Sobolev form domain with $xu\in L^2$. The confining potential gives existence by compactness.
+
+\heading{Lower limit.}
+We have $\liminf E(B(n,j))\ge e(t)$. To see this use nodes $x_k=a_n+kh$ with $h=2/\sqrt n$, $0\le k\le j+1$. The first node is zero in the eigenvector. The weight on edge $k,k+1$ is
+\[
+ B_k=\tfrac n2\sqrt{(1+1/n)^2-(x_k+h/2)^2/n}.
+\]
+Include the first edge in the gradient term, subtracting its weight in the potential at node one. Put $B_{j+1}=0$ as given by the same formula. The potential at interior or last node $k$ is $V_k=n-B_{k-1}-B_k$. By the tangent inequality for the square root,
+$V_k\ge x_k^2/4-1$. Uniformly on bounded intervals $V_k\to x_k^2/2-1$ in the sense of a vanishing difference, and $h^2B_k\to2$.
+For bounded loss interpolate $f_k/\sqrt h$ linearly, extending by zero on the left. The gradient term bounds local squared derivative integrals, and the potential makes the node masses tight. Compactness on each bounded interval gives a limit of norm one, zero to the left of $t$ with trace zero there. Using the nonnegative potential $V_k+1$ and weak lower semicontinuity on increasing bounded intervals gives the asserted lower limit. For unbounded losses one applies this argument to a subsequence realizing any finite lower limit.
+
+\heading{A fixed competing block.}
+If $t=0$ then $e(0)=2$, by the positive Dirichlet solution $x\exp(-x^2/4)$ and the same division argument as for the Airy minimum. A fixed bit times $B(2,1)$, with all further bits free, has fraction $3/8$ and loss $3-\sqrt2<2$.
+
+Suppose $t>0$. Choose a large even integer $M$ with $\delta=\{t\sqrt M/2\}\in[1/8,3/8]$. Such choices are unbounded since the sequence increases without bound in steps tending to zero. Set $h=2/\sqrt M$ and $r=M/2-\lfloor t\sqrt M/2\rfloor-1$. Now $a_M=t-\delta h$ and
+\[
+ 2^{-M}|B(M,r)|=\bar\Phi(t+(1/2-\delta)h)+O_t(h^2)<\theta .
+\]
+Indeed at nodes $x=a_M+kh$ up to $M^{1/12}$ Stirling gives the Gaussian density times $h$ with relative error $O((1+x^4)/M)$. The tails beyond are exponentially small in $M^{1/6}$ by the binomial exponential bound. The midpoint rule on the included cells gives the formula.
+
+Let $u$ be a normalized minimizer at $t$ and sample $u(x+\delta h)$ at the new nodes. We claim the discrete loss is at most
+\[
+ e(t)-\delta h\int_t^\infty x u(x)^2\dd x+O_t(h^2)<e(t).
+\]
+Here are details on the accuracy. The minimizing equation implies $x^2u,xu',u''\in L^2$. Test first with $\min(x^2,R^2)u$ and absorb the mixed term by Cauchy--Schwarz using the squared derivative of the multiplier bounded by four times that multiplier. Then let $R$ tend to infinity and use the equation for $u''$. Cut the translated function off smoothly between $\sqrt M/3$ and $\sqrt M/2$ with derivatives of orders one and two bounded by $O(M^{-1/2}),O(M^{-1})$. The change in its continuous form and norm squared is $O(M^{-1})$ by the moment bounds. For this test $v$, trapezoidal summation of $v^2,x^2v^2$ has error $O(h^2)$ since their second derivatives have bounded $L^1$ norms and the boundary value vanishes. The discrete sum of $h(1+x^4)v^2$ is bounded as well, by integrating the absolute first derivative and using $x^2 v,xv'\in L^2$ and $h|x|=O(1)$ on the cutoff. Throughout the retained range
+$V_k=x_k^2/2-1+O((1+x_k^4)/M)$ by Taylor expansion. The discrete gradient term on samples $\sqrt h\,v(x_k)$ is at most $2(1+1/M)\int|v'|^2$ by Cauchy--Schwarz. This proves the claim upon translating the potential. Fixing such a block and leaving the other bits free now gives strict improvement for the entire subsequence eventually.
+
+
+\section{An obstruction for arbitrary subsets}\label{projection}
+
+We now drop every structural assumption on the competitor. For a partition $\mathcal I$ of the coordinates into $k$ nonempty blocks write
+\[
+ D_{\mathcal I}(S)=\log\frac{\prod_{I\in\mathcal I}|\pi_I S|}{|S|},
+\]
+where $\pi_I$ is projection onto the bits in $I$. This measures the cost in log size of allowing every combination of the observed blocks. It vanishes exactly for a product across that partition. It depends only on the support.
+
+\begin{theorem}[Projection cost]\label{projectionthm}
+Suppose $S\subset Q_n$, $L=L(S)=nH(p)$, $K=K(S)$, $np,K\to\infty$ and
+\begin{equation}\label{near}
+ \lambda(S)\ge T(n,L)-(\alp+o(1))W(n,p).
+\end{equation}
+Let $2\le k=o(\min(np,K))$, allowing $k$ to grow. For every ordering of the bits there is a partition into $k$ consecutive blocks with
+\begin{equation}\label{projectionbound}
+ \boxed{\displaystyle D_{\mathcal I}(S)\ge
+ (\alp-o(1))\,vW(n,p)\,(k^{2/3}-1).}
+\end{equation}
+If $p$ stays bounded away from $1/2$, this holds for every partition into blocks of lengths $\lfloor n/k\rfloor$ or $\lceil n/k\rceil$. That assertion holds also when $p\to1/2$ and $K^{1/3}k^{2/3}=o(K^2/n)$.
+\end{theorem}
+
+For example, at $n/2-j\sim c n^{2/3}$, $c>0$, any competitor matching the ball at its exact size must, in every ordering, admit a cut into two intervals with projection product at least
+\[
+ |S|\exp\!\left((\alp(2^{2/3}-1)-o(1))(4K)^{1/3}\right).
+\]
+The cut can depend on $S$. We give a lower bound and do not claim that its coefficient is optimal.
+
+\begin{proof}
+Put $W=W(n,p)$. For block $i$ let $n_i$ be its length, $S_i$ the projection, $L_i=L(S_i)=n_iH(p_i)$, $K_i=K(S_i)$ and $T_i=T(n_i,L_i)$. Let $a_0=T_N(n,L)$ and $b=T_L(n,L)=1/v$. Define the nonnegative tangent and spectral differences
+\[
+ A_i=a_0 n_i+bL_i-T_i,\qquad P_i=T_i-\lambda(S_i).
+\]
+Containment in the product and homogeneity give
+\begin{equation}\label{budget}
+ \sum_i (A_i+P_i)\le(\alp+o(1))W+D_{\mathcal I}(S)/v.
+\end{equation}
+It suffices to consider partitions with $D_{\mathcal I}(S)=O(vW k^{2/3})$, taking a subsequence if necessary. We will obtain for all but $o(k)$ indices
+\[
+ n_i p_i\to\infty,\qquad K_i\to\infty,\qquad
+ W(n_i,p_i)\sim W k^{-1/3}.
+\]
+Here convergence outside an exceptional proportion can equivalently be read as convergence in probability for a uniformly chosen index. Lemma~\ref{universal} and nonnegativity then give $\sum_i P_i\ge(\alp-o(1))W k^{2/3}$, proving \eqref{projectionbound} by \eqref{budget} since $k\ge2$.
+
+\heading{Away from the center.}
+Take any partition of the stated balanced lengths. With $R=np$ we have $W/T(n,L)\asymp R^{-2/3}$, so $\sum_i A_i=o(T(n,L))$ by \eqref{budget}. For a uniform index $i$, $A_i=o(T(n,L)/k)$ in probability. Since $n_i/n\sim1/k$, the implication of \eqref{tangent} gives $p_i/p\to1$ in probability. This proves all three assertions since $R/k\to\infty$ and $1-2p$ is bounded below.
+
+\heading{Near the center.}
+Here $v\to1$, $W\sim(4K)^{1/3}$ and $W k^{2/3}=o(K)$. In the given order end each successive block when its projection first reaches log inverse fraction $K/k$, stopping after $k-1$ such blocks and using the rest as the last one. If the threshold is never reached in a remaining suffix, split that suffix into the required number of nonempty blocks. To ensure room for them, end a block early if the remaining number of bits equals the number of blocks still needed and then take singletons. The log inverse fraction of a projection is nondecreasing under adjoining a bit and its increments are at most $\log 2$. The remaining suffix after $k-1$ threshold hits has log inverse fraction at most $K/k$ since $\sum K_i\le K$. Thus always
+\[
+ K_i\le K/k+\log 2,\qquad
+ \sum_i K_i=K-D_{\mathcal I}(S)=K-o(K).
+\]
+Since $k=o(K)$ these bounds imply $K_i\sim K/k$ in probability. Also
+\[
+ A_i=U(n_i,K_i)-bK_i-(U(n,K)-bK)n_i/n .
+\]
+The last term with its minus sign is nonnegative. For any fixed $\delta>0$, $K_i/n_i\ge\delta$ therefore implies $A_i\ge c_\delta K_i$ for large $n$, by strict convexity and $b\to1$. Since $\sum A_i=o(K)$ we obtain $K_i/n_i\to0$ in probability. It follows that $p_i\to1/2$ and $W(n_i,p_i)\sim(4K/k)^{1/3}$ in probability, as required.
+
+For the additional assertion take any partition of balanced lengths. The function $J\circ I^{-1}$ has expansion $x+x^2/6+O(x^3)$ at zero and is analytic there. Its second derivative is bounded below by a positive constant near zero. Convexity away from zero then gives
+\[
+ A_i\ge c n_i(K_i/n_i-K/n)^2
+\]
+for all $K_i/n_i\in[0,\log2]$ and sufficiently small $K/n$, by compactness outside a neighborhood of zero. Thus when $W k^{2/3}=o(K^2/n)$, equation \eqref{budget} gives $K_i\sim K/k$ in probability directly. The preceding argument finishes the proof.
+\end{proof}
+
+The theorem applies to all $S$ of size at most $|B(n,j)|$ with $\lambda(S)\ge\lambda(B(n,j))$ when $j\to\infty$ and $K(B(n,j))\to\infty$. Indeed put $L_0=\log|B(n,j)|$ and evaluate the profile parameters at that budget with subscript zero. The tangent at $L_0$ gives
+\[
+ 0\le L_0-L\le (\alp+o(1))v_0W_0.
+\]
+At a sparse limit $v_0 W_0\asymp (np_0)^{1/3}\ell(p_0)=o(L_0)$, near the center it is $o(K(B(n,j)))$, and in the interior it is $o(n)$. The entropy expansions give $p\sim p_0$, $1-2p\sim1-2p_0$, hence $W\sim W_0$ and $v\sim v_0$. Monotonicity now gives \eqref{near}. In fact Lemma~\ref{universal} then improves the displayed size difference to $o(v_0W_0)$.
+
+
+\section{Checks and scope}
+
+\heading{The continuous interpolation.}
+Figure~\ref{plot} compares relative losses computed from the tridiagonal matrix at matched volume. The displacement of the minimum is substantial even for $z=40$. In a separate test we set $a^3/\sqrt N=12$ and evaluated the fixed-volume derivative at the corresponding log inverse fraction. Since $z=a+O(\log a/a)$ the predicted limit of $a^{10/3}N F_N$ is $-12C=-35.3500\ldots$ by \eqref{refined}.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$a$&12&24&48&96&144\\
+\midrule
+$a^{10/3}N F_N$ & $-26.909$ & $-29.363$ & $-31.316$ & $-32.697$ & $-33.289$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both tests use floating point arithmetic with shortened matrices. The latter uses \eqref{virial} and the Stirling expansion on the volume side to reduce cancellation. These are diagnostics, with no rigorous error bounds.
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.90\linewidth,height=6.1cm,xmin=5.8,xmax=18.2,
+xlabel={$u=z^3/\sqrt{N}$},ylabel={Scaled relative loss},
+xtick={6,8,10,12,14,16,18},axis line style={ink},tick label style={font=\small},
+ymajorgrids=true,grid style={black!10},legend columns=4,
+legend style={draw=none,at={(.5,1.02)},anchor=south,font=\small}]
+\input{evidence/transition.tex}
+\end{axis}
+\end{tikzpicture}
+\caption{Computed $z^2(F(N,K)-F(z^6/144,K))$ and the predicted limit $(u-12)^2/24$. Segments join the sampled values.}\label{plot}
+\end{figure}
+
+\heading{Integer certificates.}
+The following are exact strict comparisons between $B(n,j)$ and $B(m,r)\times Q_{n-m}$. In each row the product fits, with $E(B(m,r))<h/10^9<E(B(n,j))$. Only the last column is approximate.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$&$j$&$m$&$r$&$h$& Gain\\
+\midrule
+1000&400&617&230&29493778164&0.001793\\
+3000&1282&2463&1034&42854406886&0.000255\\
+10000&4513&8257&3686&60274909172&0.000433\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \href{https://github.com/Kohze/hamming-ball-transition/blob/v1.0.0/checks/blocks.py}{\texttt{blocks.py}} checks eleven examples by binomial summation and leading principal minors. Put $D_0=1$, $D_1=Nq-h$ and
+\[
+ D_{i+1}=(Nq-h)D_i-q^2 i(N-i+1)D_{i-1},\qquad q=10^9.
+\]
+These are the leading minors of $(Nq-h)\mathrm{Id}-qJ$ for the radial adjacency matrix $J$ starting at layer zero. They are positive through size $j+1$ for the original ball. For the competing ball a negative minor occurs by size $r+1$. Positive definiteness in the first case and failure of positive semidefiniteness in the second prove the strict inequalities. The search makes no assertion of finite optimality.
+
+\heading{Layer and projection checks.}
+The script \href{https://github.com/Kohze/hamming-ball-transition/blob/v1.0.0/checks/stress.py}{\texttt{stress.py}} compares the top radial eigenvalue against the maximum over runs for all $32\,751$ nonempty unions of layers through dimension $13$, in floating point. It also checks the bound $K_i\le K/k+\log 2$ for the ordered partition algorithm with exact integer powers. The latter covers all $65\,535$ nonempty subsets of $Q_4$ with $k=2,3,4$ in the given order and another $450$ random cases in higher dimensions. These tests concern the finite steps of the arguments.
+
+\heading{Formal verification.}
+The file \href{https://github.com/Kohze/hamming-ball-transition/blob/v1.0.0/lean/Virial.lean}{\texttt{Virial.lean}} proves the summed finite path identity for arbitrary edge weights and an eigenvector using a telescoping flux. It also checks the polynomial diagonal formula and algebra for both gains, together with the summation inequality in \eqref{budget} under its scalar hypotheses. The file \href{https://github.com/Kohze/hamming-ball-transition/blob/v1.0.0/lean/Finite.lean}{\texttt{Finite.lean}} checks the binomial and minor comparisons in the first row by kernel computation. Passing from the graph to these comparisons, the limiting estimates, the rounding argument and the main theorems remain written proofs. The sources use \href{https://github.com/leanprover/lean4/tree/5045d0056413266e57c625dcd7c365b10e377c52}{Lean 4.34.1} and \href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{Mathlib at revision \texttt{d13f23b7}}.
+
+\section*{Sources and verification}
+The \href{https://github.com/Kohze/hamming-ball-transition/releases/tag/v1.0.0}{GitHub release} of this preprint includes the \href{https://github.com/Kohze/hamming-ball-transition/blob/v1.0.0/The-Hamming-Ball-Transition-for-Products-of-Symmetric-Sets.tex}{\LaTeX{} source}, \href{https://github.com/Kohze/hamming-ball-transition/blob/v1.0.0/README.md}{reproduction instructions} and \href{https://github.com/Kohze/hamming-ball-transition/tree/v1.0.0/checks}{computational checks}. The Lean modules are \href{https://github.com/Kohze/hamming-ball-transition/blob/v1.0.0/lean/Finite.lean}{\texttt{Finite.lean}} and \href{https://github.com/Kohze/hamming-ball-transition/blob/v1.0.0/lean/Virial.lean}{\texttt{Virial.lean}}. The \href{https://github.com/Kohze/hamming-ball-transition/blob/v1.0.0/checks/lean.py}{replay script} records the \href{https://github.com/Kohze/hamming-ball-transition/blob/v1.0.0/evidence/lean.txt}{axiom reports} and \href{https://github.com/Kohze/hamming-ball-transition/blob/v1.0.0/evidence/kernel.txt}{kernel replay}. These checks cover selected steps of the written proofs.
+
+\section*{Generative AI disclosure}
+OpenAI Codex contributed substantially to the mathematical development, proof checking, literature search, exposition, Lean files and numerical tests. This preprint awaits independent mathematical and author review.
+
+\begin{thebibliography}{10}\raggedright
+\bibitem{AS} A. Avni and A. Samorodnitsky, \emph{Eigenvalues and eigenfunctions of a Hamming ball}. \href{https://arxiv.org/abs/2411.14597}{arXiv:2411.14597}.
+\bibitem{BLL} B. Bollob\'as, J. Lee and S. Letzter, \emph{Eigenvalues of subgraphs of the cube}, European J. Combin. 70 (2018), 125--148. \href{https://arxiv.org/abs/1605.06360}{arXiv:1605.06360}.
+\bibitem{airy} F. W. J. Olver, \emph{Airy and related functions}, NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/9.7}{\S9.7} and \href{https://dlmf.nist.gov/9.9}{\S9.9}.
+\bibitem{PS} Y. Polyanskiy and A. Samorodnitsky, \emph{Improved log-Sobolev inequalities, hypercontractivity and uncertainty principle on the hypercube}. \href{https://arxiv.org/abs/1606.07491}{arXiv:1606.07491}.
+\bibitem{Sam} A. Samorodnitsky, \emph{A modified logarithmic Sobolev inequality for the Hamming cube and some applications}. \href{https://arxiv.org/abs/0807.1679}{arXiv:0807.1679}.
+\bibitem{ZL} X.-F. Zhu and X.-C. Li, \emph{Asymptotic expansions of zeros for Krawtchouk polynomials with error bounds}, Appl. Math. Mech. (English Ed.) 27 (2006), 1627--1633. \href{https://doi.org/10.1007/s10483-006-1205-1}{doi:10.1007/s10483-006-1205-1}.
+\bibitem{comp} R. Gounder and S. Schmidt, \emph{Airy and Gaussian limits for spectral extrema on Cartesian powers}, \href{https://github.com/Kohze/spectral-extrema-cartesian-powers/releases/tag/v1.0.0}{Preprint v1.0.0 (2026)}.
+\bibitem{gamma} NIST Digital Library of Mathematical Functions, \emph{Gamma function, asymptotic expansions}, \href{https://dlmf.nist.gov/5.11}{\S5.11}.
+\end{thebibliography}
+\end{document}

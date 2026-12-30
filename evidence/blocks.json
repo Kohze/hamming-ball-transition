@@ -1,0 +1,112 @@
+[
+  {
+    "n": 1000,
+    "j": 430,
+    "m": 103,
+    "r": 29,
+    "threshold_numerator": 17161441854,
+    "denominator": 1000000000,
+    "estimated_gain": 0.15521972352958358,
+    "exact_strict_win": true
+  },
+  {
+    "n": 1000,
+    "j": 410,
+    "m": 423,
+    "r": 153,
+    "threshold_numerator": 24995404717,
+    "denominator": 1000000000,
+    "estimated_gain": 0.025928390058702178,
+    "exact_strict_win": true
+  },
+  {
+    "n": 1000,
+    "j": 400,
+    "m": 617,
+    "r": 230,
+    "threshold_numerator": 29493778164,
+    "denominator": 1000000000,
+    "estimated_gain": 0.00179252255050244,
+    "exact_strict_win": true
+  },
+  {
+    "n": 3000,
+    "j": 1354,
+    "m": 291,
+    "r": 100,
+    "threshold_numerator": 22667253545,
+    "denominator": 1000000000,
+    "estimated_gain": 0.09367681709806419,
+    "exact_strict_win": true
+  },
+  {
+    "n": 3000,
+    "j": 1313,
+    "m": 1058,
+    "r": 418,
+    "threshold_numerator": 33339950471,
+    "denominator": 1000000000,
+    "estimated_gain": 0.016878844868237763,
+    "exact_strict_win": true
+  },
+  {
+    "n": 3000,
+    "j": 1292,
+    "m": 1646,
+    "r": 669,
+    "threshold_numerator": 39647738406,
+    "denominator": 1000000000,
+    "estimated_gain": 0.0019939893019866872,
+    "exact_strict_win": true
+  },
+  {
+    "n": 3000,
+    "j": 1282,
+    "m": 2463,
+    "r": 1034,
+    "threshold_numerator": 42854406886,
+    "denominator": 1000000000,
+    "estimated_gain": 0.0002553553695321398,
+    "exact_strict_win": true
+  },
+  {
+    "n": 10000,
+    "j": 4675,
+    "m": 937,
+    "r": 369,
+    "threshold_numerator": 30855510770,
+    "denominator": 1000000000,
+    "estimated_gain": 0.06615198747559248,
+    "exact_strict_win": true
+  },
+  {
+    "n": 10000,
+    "j": 4582,
+    "m": 3593,
+    "r": 1546,
+    "threshold_numerator": 46496112994,
+    "denominator": 1000000000,
+    "estimated_gain": 0.013291342887548296,
+    "exact_strict_win": true
+  },
+  {
+    "n": 10000,
+    "j": 4536,
+    "m": 6797,
+    "r": 3016,
+    "threshold_numerator": 55474668757,
+    "denominator": 1000000000,
+    "estimated_gain": 0.0025714732633090875,
+    "exact_strict_win": true
+  },
+  {
+    "n": 10000,
+    "j": 4513,
+    "m": 8257,
+    "r": 3686,
+    "threshold_numerator": 60274909172,
+    "denominator": 1000000000,
+    "estimated_gain": 0.0004328339932087033,
+    "exact_strict_win": true
+  }
+]

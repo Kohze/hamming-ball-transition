@@ -1,0 +1,7 @@
+{
+  "exhaustive_cuts": 196605,
+  "random_cuts": 450,
+  "layer_unions": 32751,
+  "run_inequalities": 307,
+  "max_discrepancy": 0.0
+}

@@ -1,0 +1,14 @@
+Lean (version 4.34.1, x86_64-w64-windows-gnu, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+d682f2d1e0cf4e96401c6767bfdf96c0f150b8f2b7f8acbc89adf71389aac359  Finite.lean
+'BallTransition.Finite.volume' does not depend on any axioms
+'BallTransition.Finite.large' does not depend on any axioms
+'BallTransition.Finite.small' does not depend on any axioms
+6b21bb41b580c398aa7c2cfedb357b743a62f89e3aaa65278f36adc16d9a32f2  Virial.lean
+'BallTransition.projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallTransition.node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallTransition.virial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallTransition.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallTransition.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallTransition.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BallTransition.fineGain' depends on axioms: [propext, Classical.choice, Quot.sound]
